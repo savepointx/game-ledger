@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Games</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --bg-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.22), transparent 70%);
+      --surface: #141722;
+      --surface-hover: #1b1f2e;
+      --input-bg: #10131c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(129, 140, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #8b5cf6;
+      --danger: #fb7185;
+      --done: #34d399;
+      --done-bg: rgba(52, 211, 153, 0.12);
+      --play: #60a5fa;
+      --play-bg: rgba(96, 165, 250, 0.14);
+      --drop: #fb7185;
+      --drop-bg: rgba(251, 113, 133, 0.12);
+      --back: #cbd5e1;
+      --back-bg: rgba(148, 163, 184, 0.14);
+      --star: #fbbf24;
+      --star-bg: rgba(251, 191, 36, 0.12);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f5fb;
+        --bg-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.14), transparent 70%);
+        --surface: #ffffff;
+        --surface-hover: #fafbff;
+        --input-bg: #ffffff;
+        --border: rgba(15, 23, 42, 0.09);
+        --border-hover: rgba(99, 102, 241, 0.45);
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #4f46e5;
+        --accent-2: #7c3aed;
+        --danger: #e11d48;
+        --done: #059669;
+        --done-bg: rgba(16, 185, 129, 0.11);
+        --play: #2563eb;
+        --play-bg: rgba(37, 99, 235, 0.10);
+        --drop: #e11d48;
+        --drop-bg: rgba(225, 29, 72, 0.09);
+        --back: #475569;
+        --back-bg: rgba(100, 116, 139, 0.11);
+        --star: #b45309;
+        --star-bg: rgba(245, 158, 11, 0.14);
+        --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 36px 16px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, .link-btn {
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover, .link-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.42);
+    }
+
+    .btn-text {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+    }
+
+    .btn-text:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-danger:hover {
+      background: var(--drop-bg);
+      border-color: transparent;
+    }
+
+    /* Search & Filter */
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input, select, textarea {
+      font: inherit;
+      font-size: 0.89rem;
+      color: var(--text);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+
+    .search {
+      width: 100%;
+      padding-left: 36px;
+    }
+
+    /* Game Tiles Grid */
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .row {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .row:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .tile-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--input-bg);
+    }
+
+    .row-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .row-mono {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: -0.03em;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+      user-select: none;
+    }
+
+    .tile-rating {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(12, 14, 20, 0.76);
+      backdrop-filter: blur(6px);
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .row-main {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta {
+      font-size: 0.79rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(99, 102, 241, 0.14);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .rating {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--star);
+      background: var(--star-bg);
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .b-Completed { color: var(--done); background: var(--done-bg); }
+    .b-Playing { color: var(--play); background: var(--play-bg); }
+    .b-Dropped { color: var(--drop); background: var(--drop-bg); }
+    .b-Backlog { color: var(--back); background: var(--back-bg); }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    /* Dialog */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 13, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .overlay.open { display: flex; }
+
+    .dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .dialog h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pic-row, .save-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .save-row input[type="text"] {
+      flex: 1 1 160px;
+    }
+
+    .pic-preview {
+      width: 48px;
+      height: 48px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+    }
+
+    .save-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-top: 4px;
+    }
+
+    .save-info span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .save-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .save-actions button, .save-actions a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .save-actions a:hover, .save-actions button:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <circle cx="15.5" cy="13" r="0.8" fill="white"></circle>
+            <circle cx="18" cy="10.8" r="0.8" fill="white"></circle>
+            <rect x="2" y="6" width="20" height="12" rx="5"></rect>
+          </svg>
+        </div>
+        <h1>My Games <span class="count" id="count">0</span></h1>
+      </div>
+
+      <div class="actions">
+        <label class="link-btn btn-text" style="display:inline-flex; align-items:center;">
+          Import
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+        </label>
+        <button class="btn-text" id="exportBtn">Export</button>
+        <button class="btn-primary" id="addBtn">+ Add Game</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input class="search" id="search" type="search" placeholder="Search games...">
+      </div>
+      <select id="filter" aria-label="Filter by status">
+        <option value="All">All Status</option>
+        <option value="Completed">Completed</option>
+        <option value="Playing">Playing</option>
+        <option value="Dropped">Dropped</option>
+        <option value="Backlog">Backlog</option>
+      </select>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="overlay" id="modal" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <h2 id="modalTitle">Add Game</h2>
+      <form id="form">
+        <input type="hidden" id="gId">
+        <div class="field">
+          <label for="gTitle">Title</label>
+          <input id="gTitle" required placeholder="Game title">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="gPlatform">Platform</label>
+            <input id="gPlatform" placeholder="PC, PS5, Switch...">
+          </div>
+          <div class="field">
+            <label for="gRating">Rating (0–10)</label>
+            <input id="gRating" type="number" min="0" max="10" step="0.5" placeholder="—">
+          </div>
+        </div>
+        <div class="field">
+          <label for="gStatus">Status</label>
+          <select id="gStatus">
+            <option value="Completed">Completed</option>
+            <option value="Playing">Playing</option>
+            <option value="Dropped">Dropped</option>
+            <option value="Backlog">Backlog</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Picture (optional)</label>
+          <div class="pic-row">
+            <img id="picPreview" class="pic-preview" alt="Preview" style="display:none;">
+            <label class="link-btn" style="padding:7px 11px; font-size:0.8rem;">
+              Upload Image
+              <input type="file" id="gPicFile" accept="image/*" style="display:none;">
+            </label>
+            <button type="button" id="picClear" style="display:none; padding:7px 10px; font-size:0.8rem;">Remove</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gSavePath">Save File (optional)</label>
+          <div class="save-row">
+            <input type="text" id="gSavePath" placeholder="e.g. saves/game.sav or attach →">
+            <label class="link-btn" style="padding:7px 11px; font-size:0.8rem;">
+              Attach
+              <input type="file" id="gSaveFile" style="display:none;">
+            </label>
+          </div>
+          <div class="save-info" id="saveInfo" style="display:none;">
+            <span id="saveName"></span>
+            <div class="save-actions">
+              <a id="saveDownload" download>Download</a>
+              <button type="button" id="saveClear">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gNotes">Notes</label>
+          <textarea id="gNotes" placeholder="Optional thoughts..."></textarea>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn-danger" id="deleteBtn" style="display:none;">Delete</button>
+          <div class="footer-right">
+            <button type="button" id="cancelBtn">Cancel</button>
+            <button type="submit" class="btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEY = 'my_games_simple_v1';
+
+    // Optional: replace this array with your exported games.json
+    // to publish them baked right into index.html on GitHub Pages.
+    const DEFAULT_GAMES = [];
+
+    let games = [];
+    let pendingSave = null; // { name, size, data }
+    let pendingPic = '';
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            games = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      games = [...DEFAULT_GAMES];
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(games));
+      } catch (e) {
+        toast('Could not save locally — use Export.');
+      }
+    }
+
+    async function loadRepoJson() {
+      try {
+        if (localStorage.getItem(KEY)) return;
+      } catch (e) { return; }
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      try {
+        const r = await fetch('./games.json', { cache: 'no-store' });
+        if (!r.ok) return;
+        const data = await r.json();
+        if (Array.isArray(data)) {
+          games = data;
+          save();
+          render();
+        }
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[c]);
+    }
+
+    function monoStyle(title) {
+      const palettes = [
+        ['#6366f1', '#8b5cf6'],
+        ['#0ea5e9', '#2563eb'],
+        ['#10b981', '#0d9488'],
+        ['#f59e0b', '#ea580c'],
+        ['#ec4899', '#9333ea'],
+        ['#f43f5e', '#e11d48']
+      ];
+      let h = 0;
+      const str = String(title || '?');
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      const [c1, c2] = palettes[h % palettes.length];
+      return `background: linear-gradient(135deg, ${c1}, ${c2});`;
+    }
+
+    function initials(title) {
+      const w = String(title || '?').trim().split(/\s+/).filter(Boolean);
+      return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0].slice(0, 2).toUpperCase();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function fmtBytes(b) {
+      if (!b) return '';
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+      return (b / 1048576).toFixed(1) + ' MB';
+    }
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const f = document.getElementById('filter').value;
+      const listEl = document.getElementById('list');
+
+      const shown = games.filter(g => {
+        if (f !== 'All' && g.status !== f) return false;
+        if (!q) return true;
+        return [g.title, g.platform, g.notes, g.status].join(' ').toLowerCase().includes(q);
+      });
+
+      document.getElementById('count').textContent = games.length;
+
+      if (!shown.length) {
+        listEl.innerHTML = `<div class="empty">
+          <strong>${games.length ? 'No matching games' : 'Your shelf is empty'}</strong>
+          ${games.length ? 'Try a different search or filter.' : 'Click + Add Game to start your collection.'}
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = `<div class="list">${shown.map(g => {
+        const hasPic = g.image && String(g.image).startsWith('data:image/');
+        const media = hasPic
+          ? `<img class="row-thumb" src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy">`
+          : `<div class="row-mono" style="${monoStyle(g.title)}">${esc(initials(g.title))}</div>`;
+        const hasSave = Boolean(g.saveFile || g.savePath);
+        const rating = (g.rating !== '' && g.rating != null)
+          ? `<span class="tile-rating">★ ${esc(g.rating)}</span>`
+          : '';
+        return `<div class="row" data-id="${esc(g.id)}">
+          <div class="tile-cover">
+            ${media}
+            ${rating}
+          </div>
+          <div class="row-main">
+            <div class="title">${esc(g.title)}</div>
+            <div class="meta">
+              ${g.platform ? `<span>${esc(g.platform)}</span>` : ''}
+            </div>
+            <div class="row-right">
+              <span class="badge b-${esc(g.status)}">${esc(g.status)}</span>
+              ${hasSave ? `<span class="save-pill">Save</span>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+
+      listEl.querySelectorAll('.row').forEach(row => {
+        row.addEventListener('click', () => openEdit(row.dataset.id));
+      });
+    }
+
+    function updatePicUI() {
+      const img = document.getElementById('picPreview');
+      const btn = document.getElementById('picClear');
+      if (pendingPic) {
+        img.src = pendingPic;
+        img.style.display = 'block';
+        btn.style.display = 'inline-block';
+      } else {
+        img.style.display = 'none';
+        btn.style.display = 'none';
+      }
+    }
+
+    function updateSaveUI() {
+      const info = document.getElementById('saveInfo');
+      const nameEl = document.getElementById('saveName');
+      const dl = document.getElementById('saveDownload');
+      const pathVal = document.getElementById('gSavePath').value.trim();
+
+      if (pendingSave && pendingSave.data) {
+        nameEl.textContent = pendingSave.name + (pendingSave.size ? ` (${fmtBytes(pendingSave.size)})` : '');
+        dl.href = pendingSave.data;
+        dl.download = pendingSave.name || 'savefile';
+        dl.style.display = 'inline-block';
+        info.style.display = 'flex';
+      } else if (pathVal) {
+        nameEl.textContent = pathVal;
+        dl.href = pathVal;
+        dl.setAttribute('download', '');
+        dl.style.display = 'inline-block';
+        info.style.display = 'flex';
+      } else {
+        info.style.display = 'none';
+      }
+    }
+
+    function openAdd() {
+      document.getElementById('modalTitle').textContent = 'Add Game';
+      document.getElementById('gId').value = '';
+      document.getElementById('gTitle').value = '';
+      document.getElementById('gPlatform').value = '';
+      document.getElementById('gRating').value = '';
+      document.getElementById('gStatus').value = 'Completed';
+      pendingPic = '';
+      document.getElementById('gPicFile').value = '';
+      updatePicUI();
+      document.getElementById('gSavePath').value = '';
+      document.getElementById('gSaveFile').value = '';
+      pendingSave = null;
+      updateSaveUI();
+      document.getElementById('gNotes').value = '';
+      document.getElementById('deleteBtn').style.display = 'none';
+      document.getElementById('modal').classList.add('open');
+      setTimeout(() => document.getElementById('gTitle').focus(), 40);
+    }
+
+    function openEdit(id) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('modalTitle').textContent = 'Edit Game';
+      document.getElementById('gId').value = g.id;
+      document.getElementById('gTitle').value = g.title || '';
+      document.getElementById('gPlatform').value = g.platform || '';
+      document.getElementById('gRating').value = g.rating ?? '';
+      document.getElementById('gStatus').value = g.status || 'Completed';
+      pendingPic = (g.image && String(g.image).startsWith('data:image/')) ? g.image : '';
+      document.getElementById('gPicFile').value = '';
+      updatePicUI();
+      document.getElementById('gSavePath').value = g.savePath || '';
+      document.getElementById('gSaveFile').value = '';
+      pendingSave = g.saveFile ? { ...g.saveFile } : null;
+      updateSaveUI();
+      document.getElementById('gNotes').value = g.notes || '';
+      document.getElementById('deleteBtn').style.display = 'inline-block';
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    document.getElementById('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('gId').value;
+      const title = document.getElementById('gTitle').value.trim();
+      if (!title) return;
+      const rawR = document.getElementById('gRating').value;
+      const entry = {
+        id: id || ('g' + Date.now()),
+        title,
+        platform: document.getElementById('gPlatform').value.trim(),
+        rating: rawR === '' ? '' : Math.max(0, Math.min(10, Number(rawR))),
+        status: document.getElementById('gStatus').value,
+        image: pendingPic || '',
+        savePath: document.getElementById('gSavePath').value.trim(),
+        saveFile: pendingSave ? { ...pendingSave } : null,
+        notes: document.getElementById('gNotes').value.trim()
+      };
+      if (id) {
+        games = games.map(g => g.id === id ? entry : g);
+      } else {
+        games.unshift(entry);
+      }
+      save();
+      closeModal();
+      render();
+    });
+
+    document.getElementById('deleteBtn').addEventListener('click', () => {
+      const id = document.getElementById('gId').value;
+      games = games.filter(g => g.id !== id);
+      save();
+      closeModal();
+      render();
+      toast('Deleted');
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(games, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'games.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Downloaded games.json');
+    });
+
+    document.getElementById('importFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data)) throw new Error();
+          games = data.filter(g => g && g.title).map((g, i) => ({
+            id: g.id || ('g' + Date.now() + i),
+            title: String(g.title),
+            platform: String(g.platform || ''),
+            rating: g.rating ?? '',
+            status: ['Completed', 'Playing', 'Dropped', 'Backlog'].includes(g.status) ? g.status : 'Completed',
+            image: (g.image && String(g.image).startsWith('data:image/')) ? g.image : '',
+            savePath: String(g.savePath || ''),
+            saveFile: (g.saveFile && g.saveFile.data) ? g.saveFile : null,
+            notes: String(g.notes || '')
+          }));
+          save();
+          render();
+          toast('Imported ' + games.length + ' games');
+        } catch {
+          toast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('gPicFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 256;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingPic = canvas.toDataURL('image/jpeg', 0.8);
+          updatePicUI();
+          toast('Picture added');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('picClear').addEventListener('click', () => {
+      pendingPic = '';
+      document.getElementById('gPicFile').value = '';
+      updatePicUI();
+    });
+
+    document.getElementById('gSaveFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        toast('File > 2 MB — put it in a saves/ folder on GitHub and enter its path instead.');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pendingSave = { name: file.name, size: file.size, data: ev.target.result };
+        updateSaveUI();
+        toast('Attached ' + file.name);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('gSavePath').addEventListener('input', () => {
+      if (document.getElementById('gSavePath').value.trim() && pendingSave) {
+        pendingSave = null;
+      }
+      updateSaveUI();
+    });
+
+    document.getElementById('saveClear').addEventListener('click', () => {
+      pendingSave = null;
+      document.getElementById('gSavePath').value = '';
+      document.getElementById('gSaveFile').value = '';
+      updateSaveUI();
+    });
+
+    document.getElementById('addBtn').addEventListener('click', openAdd);
+    document.getElementById('cancelBtn').addEventListener('click', closeModal);
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('filter').addEventListener('change', render);
+    document.getElementById('modal').addEventListener('click', e => {
+      if (e.target.id === 'modal') closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    load();
+    render();
+    loadRepoJson();
+  </script>
+</body>
+</html>
